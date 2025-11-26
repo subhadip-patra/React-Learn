@@ -12,8 +12,11 @@ export default function Navbar() {
         <div className="text-red-600 text-2xl font-semibold flex gap-3">
           <Link className="p-1 m-1" to="/">Home</Link>
           <Link className="p-1 m-1" to="/about">About</Link>
-          <Link className="p-1 m-1" to="/contact">Contact</Link>
+          <Link className="p-1 m-1" to="/in/user/contact">Contact</Link>
           <Link className="p-1 m-1" to="/college">College</Link>
+          <Link className="p-1 m-1" to="/users">Users</Link>
+          <Link className="p-1 m-1" to="/users/list">List</Link>
+
         </div>
       </div>
       <Outlet />
