@@ -11,15 +11,15 @@ export default function Users() {
     { id: 7, name: "Bhera" },
   ];
   return (
-    <div className="flex justify-around">
+    <div className="flex justify-around text-center flex-wrap gap-5 ">
 
-      <div>
-        <h1 className="text-center mt-10 text-7xl">Users List</h1>
+      <div >
+        <h1 className=" mt-10 text-7xl underline">Users List</h1>
         {userData.map((item) => (
           <div className="p-5">
             <Link
               to={"/users/" + item.id}
-              className="text-blue-600 hover:text-blue-500 underline hover:underline decoration-2 text-lg font-semibold"
+              className="text-blue-800 hover:text-blue-400  hover:underline decoration-2 text-lg font-semibold"
             >
               {item.name}
             </Link>
@@ -28,14 +28,14 @@ export default function Users() {
       </div>
 
       <div>
-        <h1 className="text-center mt-10 text-7xl">
+        <h1 className="text-center mt-10 text-7xl underline">
           Users list with Name and url
         </h1>
         {userData.map((item) => (
           <div className="p-5">
             <Link
               to={"/users/" + item.id +"/"+ item.name}
-              className="text-blue-600 hover:text-blue-500 underline hover:underline decoration-2 text-lg font-semibold"
+              className="text-blue-800 hover:text-blue-400  hover:underline decoration-2 text-lg font-semibold  "
             >
               {item.name}
             </Link>
