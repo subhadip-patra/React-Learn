@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Project global styles can be added below. Example converted from previous inline styles: */
+html, body, #root {
+  height: 100%;
+}

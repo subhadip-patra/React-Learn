@@ -1,0 +1,20 @@
+.heading{
+    color: yellowgreen;
+}
+.css-main{
+    display:flex;
+    flex-wrap: wrap;
+}
+.img-style{
+    width:200px;
+}
+.card-style{
+    margin:10px;
+    width: 200px;
+    border:1px solid#ddd;
+    box-shadow: 1px 1px 3px 1px #ddd;
+    
+}
+.text-style{
+    padding:10px
+}

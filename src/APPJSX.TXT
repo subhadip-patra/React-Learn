@@ -1,0 +1,968 @@
+import { useState } from "react";
+import User from "./user";
+import College from "./College";
+import Student from "./Student";
+
+function App() {
+  // const [fruit, setFruit] = useState("Apple");
+  // const handleFruit = () => {
+  //   setFruit("Banana");
+  //   if (fruit === "Banana") {
+  //     setFruit("Apple");
+  //   }
+  // };
+
+  // let username = "Subhadip";
+  // let age = 23;
+  // let mail = "subh@example.com";
+
+  let userObj = {
+    name: "Subhadip",
+    age: "23",
+    mail: "subh@example.com",
+  };
+  let userObj2 = {
+    name: "Avinash",
+    age: "23",
+    mail: "Abhinash@example.com",
+  };
+  let userObj3 = {
+    name: "John",
+    age: "30",
+    mail: "john@example.com",
+  };
+  let CollegeNames = ["IIT", "NIT", "MIT", "CU", "DU"];
+
+  const [student, setStudent] = useState("");
+
+  return (
+    <div>
+      {/* <h1>State in React Js</h1>
+      <h1>{fruit}</h1>
+      <button onClick={handleFruit}>Change fruit name</button> */}
+      {/* <User name={username} age={age} mail={mail} /> */}
+      {/* <User user={userObj} />
+      <User user={userObj2} />
+      <User user={userObj3} />
+      <College names={CollegeNames} /> */}
+      {student && <Student name={student} />}
+      <button onClick={() => setStudent("subha")}> update Student name </button>
+    </div>
+  );
+}
+export default App;
+
+
+code 2
+
+import { useState } from "react";
+
+function App() {
+  // const [inputValue, setInputValue] = useState("Subhadip");
+  const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+
+  return (
+    <div>
+      <h1>Controlled Component</h1>
+      <form action="" method="get">
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Enter your name"
+        />
+        <br />
+        <br />
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter Password"
+        />
+        <br />
+        <br />
+        <input
+          type="text"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter Mail"
+        />
+        <br />
+        <br />
+        <button>Submit</button>
+        <button
+          onClick={() => {
+            setEmail("");
+            setPassword("");
+            
+          }}
+        >
+          Clear
+        </button>
+
+        <h3>{name}</h3>
+        <h3>{password}</h3>
+        <h3>{email}</h3>
+      </form>
+    </div>
+  );
+}
+export default App;
+
+{
+  /* <User name="Subhadip" />
+      <User /> */
+}
+
+{
+  /* <h1>Props in react js</h1>
+      <Wrapper>
+        <h2> hello everyone</h2>
+      </Wrapper>
+      <Wrapper>
+        <h1> hello Subhadip</h1>
+      </Wrapper> */
+}
+
+{
+  /* <h1>Get input field value</h1>
+      <input
+        type="text"
+        onChange={(e) => setInputValue(e.target.value)}
+        value={inputValue}
+        placeholder="Input user name"
+      />
+      <h1>{inputValue}</h1>
+      <button onClick={() => setInputValue("")}>clear</button> */
+}
+
+code 3
+
+
+{
+  /* <User name="Subhadip" />
+      <User /> */
+}
+
+{
+  /* <h1>Props in react js</h1>
+      <Wrapper>
+        <h2> hello everyone</h2>
+      </Wrapper>
+      <Wrapper>
+        <h1> hello Subhadip</h1>
+      </Wrapper> */
+}
+
+{
+  /* <h1>Get input field value</h1>
+      <input
+        type="text"
+        onChange={(e) => setInputValue(e.target.value)}
+        value={inputValue}
+        placeholder="Input user name"
+      />
+      <h1>{inputValue}</h1>
+      <button onClick={() => setInputValue("")}>clear</button> */
+}
+
+
+code 4
+
+app.jsx for clock.jsx
+import { useState } from "react";
+import Clock from "./clock"
+
+function App() {
+  const [ color, setColor ] = useState("green");
+  return (
+    <div>
+      <h1>Digital Clock In React js </h1>
+      <select onChange={(e) => setColor(e.target.value)}>
+        <option value={"green"}>Green</option>
+        <option value={"yellow"}>Yellow</option>
+        <option value={"red"}>Red</option>
+        <option value={"white"}>White</option>
+      </select>
+      <Clock color={color} />
+    </div>
+  );
+}
+export default App;
+ 
+
+ code 5
+ import { useState } from "react";
+import College from "./College";
+
+function App() {
+  const collegeData = [
+    {
+      name: "abc college",
+      city: "hyd",
+      website: "abc.com",
+      students: [
+        { name: "aaa", age: 20, email: "aaa@example.com" },
+        { name: "bbb", age: 21, email: "bbb@example.com" },
+        { name: "ccc", age: 22, email: "ccc@example.com" },
+      ],
+    },
+    {
+      name: "xyz college",
+      city: "bang",
+      website: "xyz.com",
+      students: [
+        { name: "ddd", age: 23, email: "ddd@example.com" },
+        { name: "eee", age: 24, email: "eee@example.com" },
+        { name: "fff", age: 25, email: "fff@example.com" },
+      ],
+    },
+    {
+      name: "pqr college",
+      city: "chen",
+      website: "pqr.com",
+      students: [
+        { name: "ggg", age: 26, email: "ggg@example.com" },
+        { name: "hhh", age: 27, email: "hhh@example.com" },
+        { name: "iii", age: 28, email: "iii@example.com" },
+      ],
+    },
+  ];
+
+  return (
+    <div>
+      <h2>Nested Looping with Component</h2>
+      {collegeData.map((college,index) => (
+        <div key={index}>
+          <College college={college} />
+        </div>
+      ))
+      }
+    </div>
+  );
+}
+export default App;
+
+//use effect 
+import { useState, useEffect } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+  const [data, setData] = useState(0);
+  useEffect(() => {
+    // callOnce();
+    countValue();
+  }, [count]);
+
+  useEffect(() => {
+    dataValue();
+    // counterValue();
+  }, [data]);
+
+  function countValue() {
+    console.log("count value: ", count);
+  }
+
+  function dataValue() {
+    console.log("data value: ", data);
+  }
+
+  return (
+    <div>
+      <h1>UseEffect Hook </h1>
+      <button onClick={() => setCount(count + 1)}>Counter {count}</button>
+      <button onClick={() => setData(data + 1)}>Data {data}</button>
+    </div>
+  );
+}
+export default App;
+
+
+///code 5
+import { useState, useEffect } from "react";
+import Counter2 from "./Counter2";
+
+function App() {
+  const [count, setCount] = useState(0);
+  const [data, setData] = useState(0);
+
+  return (
+    <div>
+      {/* <h1>Handle props side effect with useEffect in component</h1> */}
+      <Counter2 count={count} data={data} />
+      <button onClick={() => setCount(count + 1)}>counter</button>
+      <button onClick={() => setData(data + 1)}>data</button>
+    </div>
+  );
+}
+export default App;
+
+// code 5 for employee card ................................................................. okokokokokokokokok
+function App() {
+  return (
+    <div style={{ display: "flex" , borderRadius:"10px",flexWrap:"wrap" }}>
+      <div style={{width: "200px",border: "2px solid #cccccc57",boxShadow: "0px 4px 3px 2px #cccccc57",margin: "10px",}} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={{width: "200px",border: "2px solid #cccccc57",boxShadow: "0px 4px 3px 2px #cccccc57",margin: "10px",}} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={{width: "200px",border: "2px solid #cccccc57",boxShadow: "0px 4px 3px 2px #cccccc57",margin: "10px",}} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={{width: "200px",border: "2px solid #cccccc57",borderRadius:"10px", boxShadow: "0px 4px 3px 2px #cccccc57",margin: "10px",}} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+
+
+
+    </div>
+  );
+}
+export default App;
+
+
+//dynamic style with css
+import {useState } from "react";
+
+function App() {
+  const [grid,setGrid]=useState(true)
+
+  const [cardStyle, setCardStyle]=useState({
+    border: "1px solid #cccccc57",
+    width: "200px", 
+    boxShadow: "0px 4px 3px 2px #cccccc57",
+    margin: "10px",
+  }   
+  );
+  const updatedTheme=( bgColor,textColor)=>{
+    setCardStyle({...cardStyle,backgroundColor:bgColor,color:textColor})
+  }
+  
+
+
+  return (
+    <>
+      <button onClick={()=>updatedTheme("#3e3e42","yellowgreen")} style={{width:"120px",height:"100px",borderRadius:"10px",margin: "10px",backgroundColor:"#3e3e42",color:"yellowgreen"}}>change theme 1 </button>
+      <button onClick={()=>updatedTheme("white","black")} style={{width:"120px",height:"100px",borderRadius:"10px",margin: "10px",backgroundColor:"#c7dfdfff",color:"#9d12b2ff"}}>change theme 2 </button>
+      <button onClick={()=>setGrid(!grid)}>Toggle grid</button>
+
+    <div style={{ display: grid?"flex":"block" , borderRadius:"10px",flexWrap:"wrap" }}>
+        <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+      <div style={cardStyle} >
+        <img style={{ width: "200px" }} src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAYFBMVEWBgob///+BgoR3eHzMzMzNztB3eHp9foL09PR6e396e33s7Ozv7+/4+Ph9foD7+/y7u72Mi5Ccm6CxsbXBwcTk5OXb3NzGxseOj5HT1NScnZ6UlZijpKW1tbaIiYqqq67OZsmeAAACs0lEQVR4nO2ai3aiMBBAk6COQRuDPEXA///LDbutW48IYzsOtGfuF9yTCfMKSgmCIAiCIAiCIAiCIAiCQIwxRimwUcDC3DIfGOcgOabZep2lxwTcEsRgU5e5vpKXdTS3FkCTH/QNh7wxzszoFJ0LPUBx3sxnBe1hyCmcVutmUjLuNKzUc7IzOQ2G7hrCGa67MfGoU7CK+KXictxJ65I9gq6ZctK64c4MZjsttTW8UlE27aS137BKVYiDCkdVcTpBi3EKR8V51+0eJ7VjlIIE56R1wpdCLTJ6IX4xn9RI0bvlFPNlhXxa5x85X/7sdlipHd9BVciPT+s9X6Y6o1Jnz/bMJpXgTyphk1L4O9WxOQH+62NMnvg8xVdnbIqVavmkDLr2cfYuEfKmc3YJCjxOKmWdszpc58mYpQIR6qg88+jnEEl9zz34ufrBbuM/h5p7cjfx5JCV8XWdH1ImXo07rRibzqvU6CYoFBhgno/fvcZ2HPzbjXcp83iqYax5d1g1GMKTYb/jt1r1XW+V1/Es1+kTEClfXDPpvvDd7Hv0v1hVHVPvfXs5Joo/ETwEbA9Af/3ndhGEXwpEz/PCB9PwrVuommz9NGVTqRfVQhMnGXpcvys9WfeKrArOoxdAQ2w9kEcRqolHq2mKhDiGDr+8e8y+ojwrAx2BU7DqCK2M+/INvyUnDGCMXuZP0dIdFW5zgIFuu4B/9ZiGbKLAbqMw7KjeJc9vdFJvRGkBLnROWl+IpJBrOxxEj6WAesTGkv1mqUWGb4kXfZEpYZnJk7LMpGR9AmFBpnv/c3StC11DNflXGZaCsMlbZDvcDzOLGxwCriMYsejHd2i/N4y2L/nDxHb+62O7f9ky1Kqq8atnKX1T0Y/snwEbbZ6D6d958xQMQouVEgRBEARBEARBEARBEH4kfwCjEyjL5iFjxwAAAABJRU5ErkJggg==" />
+        <div style={{width: "200px", padding: "5px",margin: "10px", }}>
+          <h4>Subhadip Patra</h4>
+          <p>Software developer</p>
+        </div>
+      </div>
+
+    </div>
+    </>
+    
+  );
+}
+export default App;
+
+//code for useRef........
+
+import { useRef } from "react";
+function App() {
+  const inputRef = useRef(null);
+  const h1Ref=useRef(null)
+  const inputHandler = () => {
+    console.log(inputRef);
+    inputRef.current.focus();
+    inputRef.current.style.color = "red";
+    inputRef.current.value = "123";
+  };
+  const toggleHandler = () => {
+    if (inputRef.current.style.display != "none") {
+      inputRef.current.style.display = "none";
+    } else {
+      inputRef.current.style.display = "inline";
+    }
+  };
+  const h1Handler=()=>{
+    h1Ref.current.style.color="yellowgreen"
+  }
+  return (
+    <div>
+      <h1>useREF</h1>
+      <input ref={inputRef} type="text" placeholder="Enter your name" />
+      <button onClick={inputHandler}>focus on input field</button>
+      <button onClick={toggleHandler}>Toggle</button>
+      <h1 ref={h1Ref}>Code Step by Step </h1>
+      <button onClick={h1Handler}>Handler</button>
+    </div>
+  );
+}
+
+export default App;
+
+
+//useRef Hook
+import {useRef} from 'react';
+function App() {
+  const userRef = useRef();
+  const passwordRef = useRef();
+
+  const handleForm = (event) => {
+    event.preventDefault();
+    const user = document.querySelector("#user").value;
+    const password = document.querySelector("#password").value;
+    console.log(user, password);
+  };
+
+  const handleFormRef = (event) => {
+    event.preventDefault();
+    const user = userRef.current.value;
+    const password=passwordRef.current.value
+    console.log(user,password); 
+    
+  };
+
+  return (
+    <div>
+      <h1>Uncontrolled Component</h1>
+      <form action=" " method="post" onSubmit={handleForm}>
+        <input  id="user" type="text" placeholder="enter username " />
+        <br />
+        <br />
+        <input  id="password" type="password" placeholder="enter password " />
+        <br />
+        <br />
+        <button>submit</button>
+      </form>
+      <hr />
+      <h1>Uncontrolled Component With hRef</h1>
+      <form action=" " method="post" onSubmit={handleFormRef}>
+        <input   ref={userRef} id="userRef" type="text" placeholder="enter username " />
+        <br />
+        <br />
+        <input  ref={passwordRef} id="passwordRef" type="password" placeholder="enter password " />
+        <br />
+        <br />
+        <button>submit with ref</button>
+      </form>
+    </div>
+  );
+}
+export default App;
+///
+
+
+import User3 from "./User3";
+
+function App() {
+  const displayName = (name) => {
+    alert(name);
+  };
+  const getUser = () => {
+    alert("get user called");
+  };
+  return (
+    <div>
+      <h1>call parent function form child Component</h1>
+      <User3 displayName={displayName} name="subhadip" getUser={getUser} />
+      <User3 displayName={displayName} name="sourav" getUser={getUser} />
+      <User3 displayName={displayName} name="avinash" getUser={getUser} />
+      <User3 displayName={displayName} name="subha" getUser={getUser} />
+      <User3 displayName={displayName} name="dip" getUser={getUser} />
+    </div>
+  );
+}
+export default App;
+
+//useFormStatus...
+// import { useRef } from "react";
+// import UserInput from "./UserInput";
+import { useFormStatus } from "react-dom";
+import CustomerForm from "./CustomerForm";
+function App() {
+  const handleSubmit = async () => {
+    await new Promise((res) => setTimeout(res, 2000));
+    console.log("submit");
+  };
+
+
+  return (
+    <div>
+      <h1>UseFormStatus hook in reactJs</h1>
+      <form action={handleSubmit}>
+        <CustomerForm />
+      </form>
+    </div>
+  );
+}
+export default App;
+
+//using transition hook 
+import { useState, useTransition } from "react";
+function App() {
+  const [pending, startTransition] = useTransition();
+
+  const handleButton = () => {
+    startTransition(async () => {
+      await new Promise((res) => setTimeout(res, 2000));
+    });
+  };
+  return (
+    <>
+      <h1>Use Transition Hook in React js 19</h1>
+      {pending? <img style={{width:"100px"}}src="https://media1.tenor.com/m/Pq1cZiuhlEEAAAAC/rajinikanth.gif"/>:null}
+      <button disabled={pending} onClick={handleButton}>click</button>
+    </>
+  );
+}
+export default App;
+
+//drive state in reactJs
+import { useState, useTransition } from "react";
+function App() {
+  const [users, setUsers] = useState([]);
+  const [user, setUser] = useState([]);
+  const handleAddUsers = () => {
+    setUsers([...users, user]);
+  };
+  const total = users.length;
+  const last = users[total - 1];
+  const unique=[...new Set(users)].length
+
+  return (
+    <>
+      <h1>Drive State in react Js </h1>
+      <h2>Total Users:{total}</h2>
+      <h2>Last User:{last}</h2>
+      <h2>Unique Total User:{unique}</h2>
+      <input
+        type="text"
+        onChange={(event) => setUser(event.target.value)}
+        placeholder="add new user "
+      />
+      <button onClick={handleAddUsers}>add </button>
+      {users.map((item, index) => (
+        <h4 key={index}>{item}</h4>
+      ))}
+    </>
+  );
+}
+export default App;
+
+// lifting state up 
+import { useState, useTransition } from "react";
+import AddUser from "./AddUser";
+import DisplayUser from "./DisplayUser";
+function App() {
+  const [user, setUser] = useState("");
+
+  return (
+    <>
+      <AddUser setUser={setUser} />
+      <DisplayUser user={user} />
+    </>
+  );
+}
+export default App;
+//
+// App.jsx
+import React, { useState } from "react";
+function App() {
+  // const [name, setName] = useState("Subhadip");
+  const [data, setData] = useState({
+    name: "Subhadip",
+    address: {
+      country: "India",
+      city: "Bankura ",
+    },
+  });
+  const handleName = (val) => {
+    data.name = val;
+
+    setData({ ...data });
+  };
+  const handleCity = (city) => {
+    data.address.city = city;
+    setData({ ...data, address: { ...data.address,city } });
+  };
+  return (
+    <div>
+      <input
+        type="text"
+        onChange={(e) => handleName(e.target.value)}
+        placeholder="Enter Name..."
+      />
+      <br />
+      <br />
+      <input
+        type="text"
+        onChange={(e) => handleCity(e.target.value)}
+        placeholder="Enter City..."
+      />
+
+      {/* <button onClick={handleName}>Update Name</button> */}
+      <hr />
+      <h4>Name:{data.name}</h4>
+      <h4>City:{data.address.city}</h4>
+      <h4>country:{data.address.country}</h4>
+    </div>
+  );
+}
+export default App;
+// // App.jsx
+import React, { useState } from "react";
+function App() {
+  const [data, setData] = useState(["avinash", "atanu", "subhadip", "tony"]);
+  const [dataInfo, setDataInfo] = useState([
+    { name: "Subhadip", age: "23" },
+    { name: "Sourav", age: "26" },
+    { name: "Avinash", age: "24" },
+    { name: "Atanu", age: "25" },
+  ]);
+  const handleUser = (name) => {
+    data[data.length - 1] = name;
+    setData([...data]);
+  };
+
+  const handleInfo = (age) => {
+    dataInfo[dataInfo.length - 1].age = age;
+    console.log(dataInfo);
+    setDataInfo([...dataInfo])
+  };
+
+  return (
+    <div>
+      <h1>updating array in state</h1>
+      <input
+        type="text"
+        onChange={(e) => handleUser(e.target.value)}
+        placeholder="change name"
+      />
+      {data.map((item, index) => (
+        <h3 key={index}>{item}</h3>
+      ))}
+      <hr />
+      <input
+        onChange={(e) => handleInfo(e.target.value)}
+        type="text"
+        placeholder="enter age"
+      />
+      {dataInfo.map((item, index) => (
+        <h3 key={index}>
+          {item.name},{item.age}
+        </h3>
+      ))}
+    </div>
+  );
+}
+export default App;
+//useId hook 
+import { useId } from "react";
+
+function App() {
+  return (
+    <div>
+      <h1>useID hook in react js  </h1>
+      <UserForm />
+      <UserForm />
+      <UserForm />
+    </div>
+  );
+}
+
+function UserForm() {
+  const name = useId();
+  const password = useId();
+  const terms = useId();
+
+  return (
+    <div>
+      
+      <form action={""}>
+        <label htmlFor={name}> Enter Username :</label>
+        <input id={name} type="text" placeholder="enter your name " />
+        <br/><br/>
+        <label htmlFor={password}>Password:</label>
+        <input type="password" placeholder="password"/>
+      </form>
+    </div>
+  );
+}
+export default App;
+
+
+//hooks
+import ToggleUi from "./ToggleUi";
+export default function App() {
+  const [value, toggleValue] = ToggleUi(true);
+  return (
+    <div>
+      <button onClick={toggleValue}>toggle heading</button>
+      <button onClick={()=>toggleValue(false)}>hide heading</button>
+      <button onClick={()=>toggleValue(true)}>show heading</button>
+      {value ? <h1>This is a heading</h1> : null}
+    </div>
+  );
+}
+
+import { useState } from "react";
+const ToggleUi = (defaultValue) => {
+  const [value, setValue] = useState(defaultValue);
+
+  function toggleValue(val) {
+    if (typeof val !== "boolean") {
+      setValue(!value);
+    } else {
+      setValue(val);
+    }
+  }
+  return [value, toggleValue];
+};
+export default ToggleUi;
+
+import ToggleUi from "./ToggleUi";
+export default function App() {
+  const [value, toggleValue] = ToggleUi(true);
+  const [data,setData]=ToggleUi(true);
+  return (
+    <div>
+      <div>
+        <button onClick={toggleValue}>toggle heading</button>
+        <button onClick={() => toggleValue(false)}>hide heading</button>
+        <button onClick={() => toggleValue(true)}>show heading</button>
+        {value ? <h1>This is a heading</h1> : null}
+      </div>
+      <div>
+        <button onClick={setData}>toggle heading</button>
+        <button onClick={() => setData(false)}>hide heading</button>
+        <button onClick={() => setData(true)}>show heading</button>
+        {data ? <h1>Second heading</h1> : null}
+      </div>
+    </div>
+  );
+}
+
+//react context API
+import { useState } from "react";
+import College2 from "./College2";
+import { SubjectContext } from "./Contextdata";
+
+export default function App() {
+  const [sub, setSub] = useState("---");
+
+  return (
+    <div style={{ backgroundColor: "skyblue", padding: "20px" }}>
+      <SubjectContext.Provider value={sub}>
+        <select onChange={(e) => setSub(e.target.value)}>
+          <option>Select Subject</option>
+          <option value="English">English</option>
+          <option value="Maths">Maths</option>
+          <option value="Computer">Computer</option>
+          <option value="Geography">Geography</option>
+        </select>
+        <h1 className="font-bold ">Context API</h1>
+        <button
+          class="bg-white rounded-full px-2 "
+          on
+          onClick={() => setSub("---")}
+        >
+          clear response
+        </button>
+        <College2 />
+      </SubjectContext.Provider>
+    </div>
+  );
+}
+
+//routes path react dom 
+import { BrowserRouter, Routes, Route, Link } from "react-router";
+export default function App() {
+  return (
+    <div>
+      <h1 class="font-bold"> hello </h1>
+      <BrowserRouter>
+        <Link to="/">Home </Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+       
+
+        <Routes>
+          <Route path="/" element={<h1>Home</h1>} />
+          <Route path="/about" element={<h1>About</h1>} />
+          <Route path="/contact" element={<h1>Contact</h1>} />
+        </Routes>
+      </BrowserRouter>
+    </div>
+  );
+}
+
+//navbar made by me 
+import { BrowserRouter, Routes, Route, Link } from "react-router";
+import Home from "./Home";
+import Navbar from "./Navbar";
+import Contactus from "./Contactus";
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<h1 class="flex justify-center text-sky-900 text-9xl">About Page</h1>} />
+        <Route path="/contact" element={<Contactus />} />
+      </Routes>
+    </>
+  );
+}
+
+//in this code here all code is work for 404 error and navigate 
+
+
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router";
+import Home from "./Home";
+import Navbar from "./Navbar";
+import Contactus from "./Contactus";
+import PageNotFound from "./Pagenotfound";
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/about"
+          element={
+            <h1 class="flex justify-center text-sky-900 text-9xl">
+              About Page
+            </h1>
+          }
+        />
+        <Route path="/contact" element={<Contactus />} />
+        //
+        {/* <Route path="/*" element={<PageNotFound />} /> */}
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </>
+  );
+}
+
+//Nested navigation 
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router";
+import Home from "./Home";
+import Navbar from "./Navbar";
+import Contactus from "./Contactus";
+import PageNotFound from "./Pagenotfound";
+import College from "./College3";
+import Student3 from "./Student3";
+import Department from "./Department";
+import Details from "./Details";
+import Thankyou from "./Thankyou";
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/about"
+          element={
+            <h1 className="flex justify-center text-sky-900 text-9xl">
+              {" "}
+              About Page{" "}
+            </h1>
+          }
+        />
+        <Route path="/contact" element={<Contactus />} />
+        <Route path="/college" element={<College />}>
+          <Route path="student" element={<Student3 />} />
+          <Route path="departments" element={<Department />}>
+            <Route path="department1" element={<Thankyou />} />
+          </Route>
+          <Route path="details" element={<Details />} />
+        </Route>
+        <Route path="/*" element={<PageNotFound />} />
+        {/* <Route path="*" element={<Navigate to="/" />} /> */}
+      </Routes>
+    </>
+  );
+}
+
+
+
+
+
+
+
+
