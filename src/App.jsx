@@ -1,55 +1,43 @@
-import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router";
-import Home from "./Home";
-import Navbar from "./Navbar";
-import Contactus from "./Contactus";
-import PageNotFound from "./Pagenotfound";
-import College from "./College3";
-import Student3 from "./Student3";
-import Department from "./Department";
-import Details from "./Details";
-import Thankyou from "./Thankyou";
-import Users from "./Users";
-import Userdetails from "./Userdetails";
+import { useEffect, useState } from "react";
 
 export default function App() {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    getUserData();
+  }, []);
+
+  const getUserData = async () => {
+    const url = "http://localhost:3000/users";
+    let response = await fetch(url);
+    response = await response.json();
+    setData(response);
+    setLoading(false);
+  };
   return (
     <>
-      {/* <Navbar /> */}
-      <Routes>
-        <Route element={<Navbar />}>
-          <Route path="/" element={<Home />} />
+      <h1 className="text-4xl text-center underline ">
+        Integrate JSON Server API and Loader
+      </h1>
 
-          <Route path="in">
-            <Route path="/in/user">
-              <Route path="/in/user/contact" element={<Contactus />} />
-
-            </Route>
-            
-          </Route>
-
-          <Route path="/users/list?" element={<Users />} />
-          <Route path="/users/:id/:name?" element={<Userdetails />} />
-          <Route
-            path="/about"
-            element={
-              <h1 className="flex justify-center text-sky-900 text-9xl">
-                About Page{" "}
-              </h1>
-            }
-          />
-        </Route>
-
-        <Route path="/college" element={<College />}>
-          <Route path="student" element={<Student3 />} />
-          <Route path="departments" element={<Department />}>
-            <Route path="department1" element={<Thankyou />} />
-          </Route>
-          <Route path="details" element={<Details />} />
-        </Route>
-
-        <Route path="/*" element={<PageNotFound />} />
-        {/* <Route path="*" element={<Navigate to="/" />} /> */}
-      </Routes>
+      <div>
+        {!loading ? (
+          data.map((user) => (
+            <ul
+              className="flex gap-5 border-2 p-2 m-2 justify-around font-semibold"
+              key={user.id}
+            >
+              <li>{user.name}</li>
+              <li>{user.email}</li>
+              <li>{user.age}</li>
+            </ul>
+          ))
+        ) : (
+          <h1 className="text-3xl text-center">Data Loading...</h1>
+        )}
+      </div>
     </>
   );
 }

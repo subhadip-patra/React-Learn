@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 
 export default function Users() {
   const userData = [
@@ -12,17 +12,16 @@ export default function Users() {
   ];
   return (
     <div className="flex justify-around text-center flex-wrap gap-5 ">
-
-      <div >
+      <div>
         <h1 className=" mt-10 text-7xl underline">Users List</h1>
         {userData.map((item) => (
           <div className="p-5">
-            <Link
+            <NavLink
               to={"/users/" + item.id}
               className="text-blue-800 hover:text-blue-400  hover:underline decoration-2 text-lg font-semibold"
             >
               {item.name}
-            </Link>
+            </NavLink>
           </div>
         ))}
       </div>
@@ -33,16 +32,15 @@ export default function Users() {
         </h1>
         {userData.map((item) => (
           <div className="p-5">
-            <Link
-              to={"/users/" + item.id +"/"+ item.name}
+            <NavLink
+              to={"/users/" + item.id + "/" + item.name}
               className="text-blue-800 hover:text-blue-400  hover:underline decoration-2 text-lg font-semibold  "
             >
               {item.name}
-            </Link>
+            </NavLink>
           </div>
         ))}
       </div>
-
     </div>
   );
 }

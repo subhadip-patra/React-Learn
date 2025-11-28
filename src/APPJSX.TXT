@@ -959,6 +959,96 @@ export default function App() {
   );
 }
 
+//best application wit react js and tailwind
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router";
+import Home from "./Home";
+import Navbar from "./Navbar";
+import Contactus from "./Contactus";
+import PageNotFound from "./Pagenotfound";
+import College from "./College3";
+import Student3 from "./Student3";
+import Department from "./Department";
+import Details from "./Details";
+import Thankyou from "./Thankyou";
+import Users from "./Users";
+import Userdetails from "./Userdetails";
+
+export default function App() {
+  return (
+    <>
+      {/* <Navbar /> */}
+      <Routes>
+        <Route element={<Navbar />}>
+          <Route path="/" element={<Home />} />
+
+          <Route path="in">
+            <Route path="/in/user">
+              <Route path="/in/user/contact" element={<Contactus />} />
+
+            </Route>
+            
+          </Route>
+
+          <Route path="/users/list?" element={<Users />} />
+          <Route path="/users/:id/:name?" element={<Userdetails />} />
+          <Route
+            path="/about"
+            element={
+              <h1 className="flex justify-center text-sky-900 text-9xl">
+                About Page{" "}
+              </h1>
+            }
+          />
+        </Route>
+
+        <Route path="/college" element={<College />}>
+          <Route path="student" element={<Student3 />} />
+          <Route path="departments" element={<Department />}>
+            <Route path="department1" element={<Thankyou />} />
+          </Route>
+          <Route path="details" element={<Details />} />
+        </Route>
+
+        <Route path="/*" element={<PageNotFound />} />
+        {/* <Route path="*" element={<Navigate to="/" />} /> */}
+      </Routes>
+    </>
+  );
+}
+
+//api add from url ;
+
+export default function App() {
+  const [userData, setUserData] = useState([]);
+
+  useEffect(() => {
+    getUsersData();
+  }, []);
+
+  const getUsersData = async () => {
+    const url = "https://dummyjson.com/users";
+    let response = await fetch(url);
+    response = await response.json();
+
+    setUserData(response.users);
+  };
+  return (
+    <div className="p-10 m-2 font-semibold">
+      <h1 className="text-center p-7 m-5 text-2xl underline ">
+        Fetch data from API
+      </h1>
+      {userData &&
+        userData.map((user) => (
+          <ul className="flex gap-5 mt-1 border-2 p-5 m-3 rounded-lg shadow-md w-1/8">
+            <li>{user.firstName} </li>
+            <li>{user.lastName} </li>
+            <li>{"---->"}{user.age}</li>
+          </ul>
+        ))}
+    </div>
+  );
+}
+
 
 
 

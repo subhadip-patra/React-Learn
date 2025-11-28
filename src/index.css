@@ -4,3 +4,12 @@
 html, body, #root {
   height: 100%;
 }
+
+/* Navigation Link Styles */
+
+
+.active {
+  background-color: #ef4444; /* red-500 */
+  color: white;
+  border-radius: 0.375rem;
+}

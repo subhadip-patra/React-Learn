@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "name": "Subhadip Patra",
+      "email": "subhadip@gmail.com",
+      "age": 24
+    },
+    {
+      "name": "Avinash Jena",
+      "email": "Avinash@gmail.com",
+      "age": 24
+    },
+    {
+      "name": "Rohit shaw",
+      "email": "rohit@gmail.com",
+      "age": 24
+    },
+    {
+      "name": "Atanu bera",
+      "email": "atanup@gmail.com",
+      "age": 24
+    }
+  ]
+}

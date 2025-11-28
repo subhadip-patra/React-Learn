@@ -1,5 +1,5 @@
 //when we have to much links in app.jsx we are create another file for links only
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet,Link } from "react-router";
 export default function Navbar() {
   return (
     <>
@@ -10,13 +10,24 @@ export default function Navbar() {
           </Link>
         </div>
         <div className="text-red-600 text-2xl font-semibold flex gap-3">
-          <Link className="p-1 m-1" to="/">Home</Link>
-          <Link className="p-1 m-1" to="/about">About</Link>
-          <Link className="p-1 m-1" to="/in/user/contact">Contact</Link>
-          <Link className="p-1 m-1" to="/college">College</Link>
-          <Link className="p-1 m-1" to="/users">Users</Link>
-          <Link className="p-1 m-1" to="/users/list">List</Link>
-
+          <NavLink className="nav-link p-1 m-1" to="/">
+            Home
+          </NavLink>
+          <NavLink className="nav-link p-1 m-1" to="/about">
+            About
+          </NavLink>
+          <NavLink className="nav-link p-1 m-1" to="/in/user/contact">
+            Contact
+          </NavLink>
+          <NavLink className="nav-link p-1 m-1" to="/college">
+            College
+          </NavLink>
+          <NavLink className="nav-link p-1 m-1" to="/users">
+            Users
+          </NavLink>
+          <NavLink className="nav-link p-1 m-1" to="/users/list">
+            List
+          </NavLink>
         </div>
       </div>
       <Outlet />
